@@ -63,4 +63,45 @@ through a voltage divider sized for the battery's maximum voltage.
 4. Edit the file in a text editor, then return to the configuration
    page and use **Import Config File** to upload it.
 
+## First-time setup with Walkeremote
+
+1. **Create your account.** Register at [walkeremote.com](https://www.walkeremote.com/)
+   and wait for the email with the connection details for your board.
+
+2. **Download the configuration from the ESP32.** Power on the board and
+   connect your phone or computer to its setup Wi-Fi network. The default
+   network name is `WalkeremoteBoard-ESP32`, with no password. Open
+   [http://192.168.4.1/](http://192.168.4.1/) and click
+   **Download Current Config** to save `walkeremoteboard.conf`.
+
+3. **Edit the downloaded file.** Open it in a text editor and update the
+   fields below. Keep the existing JSON format.
+
+   | Field | What to enter |
+   | --- | --- |
+   | `wifiSsid` | The name of the Wi-Fi network the ESP32 will use to get online. |
+   | `wifiPassword` | The password for that Wi-Fi network. |
+   | `mqttBroker` | The MQTT broker hostname provided by Walkeremote. Replace the default `broker.emqx.io`. | The broker for walkeremote is: www.walkeremote.com
+   | `mqttPort` | The MQTT port provided by Walkeremote. |
+   | `mqttUsername` | Your MQTT username from the email. |
+   | `mqttPassword` | Your MQTT password from the email. |
+   | `topic` | The MQTT topic assigned to your device. It must match the topic used by your Control Widget. |
+   | `keyCommands` | If Walkeremote provides a value, use it. If you configure the commands yourself, set a new value and use the same suffix in the Control Widget commands. |
+   | `webPassword` | A new password for the board’s local web interface. Replace the default `password`. The username is `admin`. |
+   | `apPassword` | Optional. Enter at least 8 characters to password-protect the board’s setup Wi-Fi network. |
+
+   Leave `useStaticIp` set to `false` if you want your router to assign the
+   board an IP address automatically.
+
+4. **Import the edited configuration.** Return to the board’s web page,
+   click **Import Config File**, and select the edited `.conf` file.
+   Click **Reboot ESP** to restart the board.
+
+5. **Verify the connection.** Open the Arduino Serial Monitor at 115200 baud
+   to check the board’s IP address and MQTT connection status. Then open
+   your Walkeremote Control Widget and test the commands and STOP with the
+   wheels off the ground.
+
+Keep your edited `.conf` private. It contains your Wi-Fi and MQTT credentials.
+
 [Visit Walkeremote](https://www.walkeremote.com/)
